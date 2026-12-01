@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <rect width="800" height="800" fill="#f7f4ef"/>
+  <circle cx="400" cy="390" r="185" fill="none" stroke="#d89b82" stroke-width="22" stroke-dasharray="20 8"/>
+  <circle cx="400" cy="390" r="204" fill="none" stroke="#a6b89e" stroke-width="7" stroke-dasharray="12 10"/>
+  <circle cx="400" cy="205" r="16" fill="#c97a63"/>
+  <circle cx="560" cy="295" r="15" fill="#93a88a"/>
+  <circle cx="560" cy="485" r="15" fill="#e2b47b"/>
+  <circle cx="240" cy="295" r="15" fill="#e2b47b"/>
+  <circle cx="240" cy="485" r="15" fill="#93a88a"/>
+  <text x="400" y="695" font-size="28" text-anchor="middle" font-family="Georgia, serif" fill="#54473f">Vòng Macrame • Sợi Sáp Pastel</text>
+</svg>
