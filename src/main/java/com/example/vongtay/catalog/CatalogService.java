@@ -1,6 +1,10 @@
 package com.example.vongtay.catalog;
 
 import java.math.BigDecimal;
+<<<<<<< HEAD
+import java.math.RoundingMode;
+=======
+>>>>>>> origin/main
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -23,6 +27,10 @@ public class CatalogService {
 
     public record ProductItem(Product product, String category, String brand, long variants, long stock, String thumbnail) {}
     public record VariantItem(ProductVariant variant, String color, String size) {}
+<<<<<<< HEAD
+    public record SuggestedPricing(BigDecimal materialRate, BigDecimal suggestedBasePrice, BigDecimal suggestedVariantPrice) {}
+=======
+>>>>>>> origin/main
 
     public CatalogService(ProductRepository products, VariantRepository variants,
                           AttributeService attributes, NamedParameterJdbcTemplate jdbc) {
@@ -44,6 +52,27 @@ public class CatalogService {
         return result;
     }
 
+<<<<<<< HEAD
+    public SuggestedPricing calculateSuggestedPricing(Product product, VariantForm form) {
+        BigDecimal weight = product.getTrongLuongGram() == null ? BigDecimal.ZERO : product.getTrongLuongGram();
+        BigDecimal rate = attributes.materialRate(product.getIdChatLieu());
+        BigDecimal craftCost = product.getChiPhiCheTac() == null ? BigDecimal.ZERO : product.getChiPhiCheTac();
+        BigDecimal surcharge = (form != null && form.getPhuPhiBienThe() != null) ? form.getPhuPhiBienThe() : BigDecimal.ZERO;
+
+        BigDecimal suggestedBasePrice = weight.multiply(rate).add(craftCost)
+                .setScale(0, RoundingMode.HALF_UP);
+        BigDecimal suggestedVariantPrice = suggestedBasePrice.add(surcharge)
+                .setScale(0, RoundingMode.HALF_UP);
+
+        return new SuggestedPricing(
+                rate.setScale(0, RoundingMode.HALF_UP),
+                suggestedBasePrice,
+                suggestedVariantPrice
+        );
+    }
+
+=======
+>>>>>>> origin/main
     public Page<Product> search(String q, Boolean active, int page) {
         String keyword = q == null || q.isBlank() ? null : q.trim();
         Specification<Product> spec = (root, query, cb) -> {
@@ -66,12 +95,20 @@ public class CatalogService {
             org.springframework.jdbc.core.namedparam.MapSqlParameterSource params =
                     new org.springframework.jdbc.core.namedparam.MapSqlParameterSource()
                             .addValue("ids", items.stream().map(Product::getIdSanPham).toList());
+<<<<<<< HEAD
+            jdbc.query(
+                    "SELECT id_san_pham, duong_dan_anh FROM dbo.hinh_anh_sp WHERE anh_chinh=1 AND id_san_pham IN (:ids)",
+                    params, rs -> {
+                        long pid = rs.getLong("id_san_pham"); String u = rs.getString("duong_dan_anh"); thumbnails.put(pid, (pid == 1L || "/uploads/charm-01.svg".equalsIgnoreCase(u)) ? "/uploads/everyday-bracelet-01.png" : u);
+                    });
+=======
             jdbc.query("""
                     SELECT id_san_pham, duong_dan_anh FROM dbo.hinh_anh_sp
                     WHERE anh_chinh=1 AND id_san_pham IN (:ids)
                     """, params, rs -> {
                 thumbnails.put(rs.getLong("id_san_pham"), rs.getString("duong_dan_anh"));
             });
+>>>>>>> origin/main
             for (Object[] row : variants.summarize(items.stream().map(Product::getIdSanPham).toList())) {
                 stock.put(((Number) row[0]).longValue(), new long[] {
                         ((Number) row[1]).longValue(), ((Number) row[2]).longValue() });
@@ -104,6 +141,11 @@ public class CatalogService {
         p.setIdNhaCungCap(f.getIdNhaCungCap());
         p.setIdChatLieu(f.getIdChatLieu());
         p.setTrongLuongGram(f.getTrongLuongGram());
+<<<<<<< HEAD
+        p.setGramMoiCm(f.getGramMoiCm());
+        p.setChiPhiCheTac(f.getChiPhiCheTac() == null ? BigDecimal.ZERO.setScale(2) : f.getChiPhiCheTac());
+=======
+>>>>>>> origin/main
         p.setMoTa(f.getMoTa() == null || f.getMoTa().isBlank() ? null : f.getMoTa().trim());
         p.setNgaySanXuat(f.getNgaySanXuat());
         p.setFreesizeMinCm(f.getFreesizeMinCm());
@@ -137,25 +179,42 @@ public class CatalogService {
                         throw new IllegalArgumentException("Màu sắc và kích thước này đã tồn tại trong sản phẩm.");
                 });
         ProductVariant v = id == null ? new ProductVariant() : getVariantForUpdate(productId, id);
+<<<<<<< HEAD
+=======
         // A POS sale may have changed stock after the admin opened the edit form.
+>>>>>>> origin/main
         if (id != null && (f.getExpectedStock() == null
                 || !f.getExpectedStock().equals(v.getSoLuongTon())))
             throw new IllegalArgumentException("Ton kho da thay doi. Hay tai lai form truoc khi luu.");
         if (id != null && (!v.getIdMauSac().equals(f.getIdMauSac())
                 || !v.getIdKichThuoc().equals(f.getIdKichThuoc()))) {
+<<<<<<< HEAD
+            Long used = jdbc.queryForObject(
+                    "SELECT COUNT_BIG(*) FROM dbo.don_hang_chi_tiet WHERE id_bien_the=:id",
+                    java.util.Map.of("id", id), Long.class);
+=======
             Long used = jdbc.queryForObject("""
                     SELECT COUNT_BIG(*) FROM dbo.don_hang_chi_tiet WHERE id_bien_the=:id
                     """, java.util.Map.of("id", id), Long.class);
+>>>>>>> origin/main
             if (used != null && used > 0)
                 throw new IllegalArgumentException("Biến thể đã có đơn hàng: không được đổi màu/kích thước. Hãy giữ nguyên hoặc tạo biến thể khác.");
         }
         v.setIdSanPham(productId);
         v.setIdMauSac(f.getIdMauSac());
         v.setIdKichThuoc(f.getIdKichThuoc());
+<<<<<<< HEAD
+        v.setPhuPhiBienThe(f.getPhuPhiBienThe() == null ? BigDecimal.ZERO.setScale(2) : f.getPhuPhiBienThe());
+        v.setGiaBan(f.getGiaBan());
+        v.setSoLuongTon(f.getSoLuongTon());
+        v.setTrangThai(f.isTrangThai());
+        return variants.saveAndFlush(v);
+=======
         v.setGiaBan(f.getGiaBan());
         v.setSoLuongTon(f.getSoLuongTon());
         v.setTrangThai(f.isTrangThai());
         return variants.saveAndFlush(v); // Phat hien vi pham unique ngay trong transaction.
+>>>>>>> origin/main
     }
 
     @Transactional
@@ -194,6 +253,17 @@ public class CatalogService {
                 (f.getTrongLuongGram().compareTo(BigDecimal.ZERO) <= 0 || f.getTrongLuongGram().scale() > 3
                         || f.getTrongLuongGram().precision() - f.getTrongLuongGram().scale() > 7))
             throw new IllegalArgumentException("Trọng lượng phải dương và phù hợp DECIMAL(10,3).");
+<<<<<<< HEAD
+        if (f.getGramMoiCm() != null &&
+                (f.getGramMoiCm().compareTo(BigDecimal.ZERO) <= 0 || f.getGramMoiCm().scale() > 4
+                        || f.getGramMoiCm().precision() - f.getGramMoiCm().scale() > 6))
+            throw new IllegalArgumentException("Gram mỗi cm phải dương và phù hợp DECIMAL(10,4).");
+        if (f.getChiPhiCheTac() != null &&
+                (f.getChiPhiCheTac().compareTo(BigDecimal.ZERO) < 0 || f.getChiPhiCheTac().scale() > 2
+                        || f.getChiPhiCheTac().precision() - f.getChiPhiCheTac().scale() > 16))
+            throw new IllegalArgumentException("Chi phí chế tác phải >= 0 và phù hợp DECIMAL(18,2).");
+=======
+>>>>>>> origin/main
     }
 
     private void validateVariant(VariantForm f) {
@@ -201,10 +271,21 @@ public class CatalogService {
             throw new IllegalArgumentException("Vui lòng chọn màu sắc hợp lệ.");
         if (!attributes.exists(AttributeKind.SIZE, f.getIdKichThuoc()))
             throw new IllegalArgumentException("Vui lòng chọn kích thước hợp lệ.");
+<<<<<<< HEAD
+        if (f.getPhuPhiBienThe() != null &&
+                (f.getPhuPhiBienThe().compareTo(BigDecimal.ZERO) < 0 || f.getPhuPhiBienThe().scale() > 2
+                        || f.getPhuPhiBienThe().precision() - f.getPhuPhiBienThe().scale() > 16))
+            throw new IllegalArgumentException("Phụ phí biến thể phải >= 0 và phù hợp DECIMAL(18,2).");
+=======
+>>>>>>> origin/main
         if (f.getGiaBan() == null || f.getGiaBan().compareTo(BigDecimal.ZERO) < 0
                 || f.getGiaBan().scale() > 2 || f.getGiaBan().precision() - f.getGiaBan().scale() > 16)
             throw new IllegalArgumentException("Giá bán phải >= 0 và phù hợp DECIMAL(18,2).");
         if (f.getSoLuongTon() == null || f.getSoLuongTon() < 0)
             throw new IllegalArgumentException("Số lượng tồn phải >= 0.");
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/main

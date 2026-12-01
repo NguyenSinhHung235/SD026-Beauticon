@@ -4,7 +4,10 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import org.springframework.format.annotation.DateTimeFormat;
 
+<<<<<<< HEAD
+=======
 /** Form DTO: khong bind truc tiep Entity tu HTTP request. */
+>>>>>>> origin/main
 public class ProductForm {
     private String tenSanPham;
     private Long idLoai;
@@ -12,6 +15,11 @@ public class ProductForm {
     private Long idNhaCungCap;
     private Long idChatLieu;
     private BigDecimal trongLuongGram;
+<<<<<<< HEAD
+    private BigDecimal gramMoiCm;
+    private BigDecimal chiPhiCheTac = BigDecimal.ZERO;
+=======
+>>>>>>> origin/main
     private String moTa;
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate ngaySanXuat;
@@ -27,6 +35,11 @@ public class ProductForm {
         f.idNhaCungCap = p.getIdNhaCungCap();
         f.idChatLieu = p.getIdChatLieu();
         f.trongLuongGram = p.getTrongLuongGram();
+<<<<<<< HEAD
+        f.gramMoiCm = p.getGramMoiCm();
+        f.chiPhiCheTac = p.getChiPhiCheTac() == null ? BigDecimal.ZERO : p.getChiPhiCheTac();
+=======
+>>>>>>> origin/main
         f.moTa = p.getMoTa();
         f.ngaySanXuat = p.getNgaySanXuat();
         f.freesizeMinCm = p.getFreesizeMinCm();
@@ -46,6 +59,13 @@ public class ProductForm {
     public void setIdChatLieu(Long v) { idChatLieu = v; }
     public BigDecimal getTrongLuongGram() { return trongLuongGram; }
     public void setTrongLuongGram(BigDecimal v) { trongLuongGram = v; }
+<<<<<<< HEAD
+    public BigDecimal getGramMoiCm() { return gramMoiCm; }
+    public void setGramMoiCm(BigDecimal v) { gramMoiCm = v; }
+    public BigDecimal getChiPhiCheTac() { return chiPhiCheTac; }
+    public void setChiPhiCheTac(BigDecimal v) { chiPhiCheTac = v; }
+=======
+>>>>>>> origin/main
     public String getMoTa() { return moTa; }
     public void setMoTa(String v) { moTa = v; }
     public LocalDate getNgaySanXuat() { return ngaySanXuat; }
@@ -56,4 +76,8 @@ public class ProductForm {
     public void setFreesizeMaxCm(BigDecimal v) { freesizeMaxCm = v; }
     public boolean isTrangThai() { return trangThai; }
     public void setTrangThai(boolean v) { trangThai = v; }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/main

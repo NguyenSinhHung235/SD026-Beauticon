@@ -22,17 +22,29 @@ public class CustomerController {
         catch(IllegalArgumentException ex) {
             model.addAttribute("error",ex.getMessage());model.addAttribute("listing",customers.list("",1));
         }
+<<<<<<< HEAD
+        return "admin/users/customers-list";
+=======
         return "admin/people/customers-list";
+>>>>>>> origin/main
     }
     @GetMapping("/them")
     public String create(Model model) {
         model.addAttribute("form",new CustomerForm());model.addAttribute("customerId",null);
+<<<<<<< HEAD
+        return "admin/users/customer-form";
+=======
         return "admin/people/customer-form";
+>>>>>>> origin/main
     }
     @GetMapping("/{id}/sua")
     public String edit(@PathVariable long id,Model model) {
         model.addAttribute("form",customers.form(id));model.addAttribute("customerId",id);
+<<<<<<< HEAD
+        return "admin/users/customer-form";
+=======
         return "admin/people/customer-form";
+>>>>>>> origin/main
     }
     @PostMapping("/them")
     public String createPost(@ModelAttribute("form") CustomerForm form, BindingResult binding,
@@ -54,7 +66,11 @@ public class CustomerController {
             model.addAttribute("error",ex instanceof DataIntegrityViolationException?
                     "Email da co nguoi su dung hoac du lieu vi pham rang buoc.":ex.getMessage());
             model.addAttribute("customerId",id);
+<<<<<<< HEAD
+            return "admin/users/customer-form";
+=======
             return "admin/people/customer-form";
+>>>>>>> origin/main
         }
     }
     @GetMapping("/{id}")
@@ -62,7 +78,11 @@ public class CustomerController {
         model.addAttribute("customer",customers.get(id));
         model.addAttribute("addresses",addresses.list(id));
         model.addAttribute("orders",customers.recentOrders(id));
+<<<<<<< HEAD
+        return "admin/users/customer-detail";
+=======
         return "admin/people/customer-detail";
+>>>>>>> origin/main
     }
     @PostMapping("/{id}/trang-thai")
     public String status(@PathVariable long id,@RequestParam boolean active,RedirectAttributes flash) {
@@ -77,13 +97,21 @@ public class CustomerController {
         customers.get(customerId);
         model.addAttribute("form",new AddressForm());
         fillAddress(model,customerId,null);
+<<<<<<< HEAD
+        return "admin/users/address-form";
+=======
         return "admin/people/address-form";
+>>>>>>> origin/main
     }
     @GetMapping("/{customerId}/dia-chi/{addressId}/sua")
     public String editAddress(@PathVariable long customerId,@PathVariable long addressId,Model model) {
         model.addAttribute("form",addresses.form(customerId,addressId));
         fillAddress(model,customerId,addressId);
+<<<<<<< HEAD
+        return "admin/users/address-form";
+=======
         return "admin/people/address-form";
+>>>>>>> origin/main
     }
     @PostMapping("/{customerId}/dia-chi/them")
     public String addAddress(@PathVariable long customerId,@ModelAttribute("form") AddressForm form,
@@ -107,7 +135,11 @@ public class CustomerController {
             model.addAttribute("error",ex instanceof DataIntegrityViolationException?
                     "Khong the luu dia chi. Kiem tra lai dia chi mac dinh.":ex.getMessage());
             fillAddress(model,customerId,addressId);
+<<<<<<< HEAD
+            return "admin/users/address-form";
+=======
             return "admin/people/address-form";
+>>>>>>> origin/main
         }
     }
     @PostMapping("/{customerId}/dia-chi/{addressId}/trang-thai")
@@ -123,4 +155,8 @@ public class CustomerController {
         model.addAttribute("customer",customers.get(customerId));
         model.addAttribute("addressId",addressId);
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/main

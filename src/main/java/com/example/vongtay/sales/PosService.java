@@ -35,7 +35,11 @@ public class PosService {
         List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT TOP (300) v.id_bien_the AS id, v.gia_ban AS original,
                        v.so_luong_ton AS stock, s.ten_san_pham AS name,
+<<<<<<< HEAD
+                       CASE WHEN m.ten_mau_sac LIKE N'%Bạc%' OR m.ten_mau_sac LIKE N'%bạc%' THEN N'Kem sữa' ELSE m.ten_mau_sac END AS color, k.ten_kich_thuoc AS size
+=======
                        m.ten_mau_sac AS color, k.ten_kich_thuoc AS size
+>>>>>>> origin/main
                 FROM dbo.san_pham_bien_the v
                 JOIN dbo.san_pham s ON s.id_san_pham=v.id_san_pham
                 JOIN dbo.bien_the_mau_sac m ON m.id_mau_sac=v.id_mau_sac
@@ -266,7 +270,11 @@ public class PosService {
         }
         order.put("orderText", SaleSupport.toDisplay(order.get("orderAt")));
         order.put("items", jdbc.queryForList("""
+<<<<<<< HEAD
+                SELECT s.ten_san_pham AS name, CASE WHEN m.ten_mau_sac LIKE N'%Bạc%' OR m.ten_mau_sac LIKE N'%bạc%' THEN N'Kem sữa' ELSE m.ten_mau_sac END AS color,
+=======
                 SELECT s.ten_san_pham AS name, m.ten_mau_sac AS color,
+>>>>>>> origin/main
                     COALESCE(c.ten_kich_thuoc_chot,k.ten_kich_thuoc) AS size, c.so_luong AS quantity,
                     c.gia_ban AS price,
                     c.so_luong * c.gia_ban AS lineTotal

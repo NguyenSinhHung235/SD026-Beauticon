@@ -1,5 +1,9 @@
 package com.example.vongtay.catalog;
 
+<<<<<<< HEAD
+import java.math.BigDecimal;
+=======
+>>>>>>> origin/main
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,7 +22,12 @@ public class AttributeService {
 
     public record Option(long id, String label, boolean active) {}
     public record AttributeRow(long id, String ten, String moTa, String quocGia,
+<<<<<<< HEAD
+                               String sdt, String email, String diaChi, String maMau,
+                               BigDecimal donGiaGram, boolean active) {}
+=======
                                String sdt, String email, String diaChi, String maMau, boolean active) {}
+>>>>>>> origin/main
 
     public AttributeService(NamedParameterJdbcTemplate jdbc) { this.jdbc = jdbc; }
 
@@ -35,6 +44,17 @@ public class AttributeService {
         return count != null && count > 0;
     }
 
+<<<<<<< HEAD
+    public BigDecimal materialRate(Long materialId) {
+        if (materialId == null) return BigDecimal.ZERO.setScale(2);
+        List<BigDecimal> rates = jdbc.query(
+                "SELECT COALESCE(don_gia_gram, 0) FROM dbo.chat_lieu WHERE id_chat_lieu = :id",
+                Map.of("id", materialId), (rs, n) -> rs.getBigDecimal(1));
+        return rates.isEmpty() || rates.get(0) == null ? BigDecimal.ZERO.setScale(2) : rates.get(0);
+    }
+
+=======
+>>>>>>> origin/main
     public List<AttributeRow> list(AttributeKind kind, String keyword) {
         boolean filtered = keyword != null && !keyword.isBlank();
         String sql = select(kind) + (filtered ? " WHERE " + kind.nameColumn + " LIKE :keyword" : "")
@@ -57,7 +77,12 @@ public class AttributeService {
         AttributeForm f = new AttributeForm();
         f.setTen(a.ten()); f.setMoTa(a.moTa()); f.setQuocGia(a.quocGia());
         f.setSdt(a.sdt()); f.setEmail(a.email()); f.setDiaChi(a.diaChi());
+<<<<<<< HEAD
+        f.setMaMau(a.maMau()); f.setDonGiaGram(a.donGiaGram() == null ? BigDecimal.ZERO : a.donGiaGram());
+        f.setTrangThai(a.active());
+=======
         f.setMaMau(a.maMau()); f.setTrangThai(a.active());
+>>>>>>> origin/main
         return f;
     }
 
@@ -76,6 +101,10 @@ public class AttributeService {
                 case "email" -> blankToNull(f.getEmail());
                 case "dia_chi" -> blankToNull(f.getDiaChi());
                 case "ma_mau" -> blankToNull(f.getMaMau());
+<<<<<<< HEAD
+                case "don_gia_gram" -> f.getDonGiaGram() == null ? BigDecimal.ZERO.setScale(2) : f.getDonGiaGram();
+=======
+>>>>>>> origin/main
                 default -> throw new IllegalStateException("Unexpected extra column");
             });
         }
@@ -105,23 +134,42 @@ public class AttributeService {
         return "SELECT " + kind.idColumn + " AS id, " + kind.nameColumn + " AS ten, mo_ta, trang_thai, "
                 + optional(kind, "quoc_gia") + ", " + optional(kind, "sdt") + ", "
                 + optional(kind, "email") + ", " + optional(kind, "dia_chi") + ", "
+<<<<<<< HEAD
+                + optional(kind, "ma_mau") + ", " + optionalRate(kind) + " FROM dbo." + kind.table;
+=======
                 + optional(kind, "ma_mau") + " FROM dbo." + kind.table;
+>>>>>>> origin/main
     }
 
     private static String optional(AttributeKind kind, String column) {
         return kind.has(column) ? column : "CAST(NULL AS NVARCHAR(500)) AS " + column;
     }
 
+<<<<<<< HEAD
+    private static String optionalRate(AttributeKind kind) {
+        return kind.has("don_gia_gram") ? "don_gia_gram" : "CAST(0 AS DECIMAL(18,2)) AS don_gia_gram";
+    }
+
+    private static AttributeRow row(java.sql.ResultSet rs) throws java.sql.SQLException {
+        return new AttributeRow(rs.getLong("id"), rs.getString("ten"), rs.getString("mo_ta"),
+                rs.getString("quoc_gia"), rs.getString("sdt"), rs.getString("email"),
+                rs.getString("dia_chi"), rs.getString("ma_mau"), rs.getBigDecimal("don_gia_gram"),
+                rs.getBoolean("trang_thai"));
+=======
     private static AttributeRow row(java.sql.ResultSet rs) throws java.sql.SQLException {
         return new AttributeRow(rs.getLong("id"), rs.getString("ten"), rs.getString("mo_ta"),
                 rs.getString("quoc_gia"), rs.getString("sdt"), rs.getString("email"),
                 rs.getString("dia_chi"), rs.getString("ma_mau"), rs.getBoolean("trang_thai"));
+>>>>>>> origin/main
     }
 
     private static void validate(AttributeKind kind, AttributeForm f) {
         if (f.getTen() == null || f.getTen().isBlank() || f.getTen().trim().length() > 200)
             throw new IllegalArgumentException("Tên thuộc tính không được để trống hoặc quá 200 ký tự.");
+<<<<<<< HEAD
+=======
         // Limits reflect individual SQL columns; prevent truncation before INSERT/UPDATE.
+>>>>>>> origin/main
         int nameLimit = switch (kind) {
             case CATEGORY, BRAND -> 150;
             case MATERIAL, COLOR, SIZE -> 100;
@@ -138,6 +186,12 @@ public class AttributeService {
         if (kind.has("ma_mau") && f.getMaMau() != null && !f.getMaMau().isBlank()
                 && !f.getMaMau().trim().matches("#[0-9a-fA-F]{6}"))
             throw new IllegalArgumentException("Mã màu phải có dạng #AABBCC.");
+<<<<<<< HEAD
+        if (kind.has("don_gia_gram") && (f.getDonGiaGram() == null || f.getDonGiaGram().compareTo(BigDecimal.ZERO) < 0
+                || f.getDonGiaGram().scale() > 2 || f.getDonGiaGram().precision() - f.getDonGiaGram().scale() > 16))
+            throw new IllegalArgumentException("Đơn giá mỗi gram phải >= 0 và phù hợp DECIMAL(18,2).");
+=======
+>>>>>>> origin/main
     }
 
     private static boolean tooLong(String str, int max) { return str != null && str.length() > max; }
