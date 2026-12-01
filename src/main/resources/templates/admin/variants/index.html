@@ -14,7 +14,11 @@
     <div class="table-scroll"><table class="compact"><thead><tr><th>ID</th><th>Màu</th><th>Kích thước</th><th>Giá bán (₫)</th><th>Tồn kho</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
       <tr th:each="item : ${items}">
         <td th:text="|#${item.variant.idBienThe}|">#1</td>
+<<<<<<< HEAD
         <td th:text="${item.color}">Sợi Đan</td><td th:text="${item.size}">16 cm</td>
+=======
+        <td th:text="${item.color}">Bạc</td><td th:text="${item.size}">16 cm</td>
+>>>>>>> origin/main
         <td class="num" th:text="${#numbers.formatDecimal(item.variant.giaBan, 1, 'POINT', 0, 'COMMA')}">249000</td>
         <td><span class="pill" th:classappend="${item.variant.soLuongTon <= 5} ? ' low' : ''" th:text="${item.variant.soLuongTon}">0</span></td>
         <td><span class="pill" th:classappend="${item.variant.trangThai} ? ' on' : ' off'" th:text="${item.variant.trangThai} ? 'Đang bán' : 'Đã ẩn'">Đang bán</span></td>

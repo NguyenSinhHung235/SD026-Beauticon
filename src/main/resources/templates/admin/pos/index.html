@@ -43,12 +43,15 @@ th:text="|#${v.id} - ${v.label} - ${v.price} VND (ton ${v.stock})|">Vong tay</op
 <label class="field" id="transferBox" style="display:none">
 <span><input type="checkbox" th:field="*{confirmedTransfer}" style="width:auto;min-height:auto"> &#272;&#227; ki&#7875;m tra ti&#7873;n chuy&#7875;n kho&#7843;n th&#7921;c nh&#7853;n</span>
 <small>Ch&#7881; &#273;&#225;nh d&#7845;u sau khi &#273;&#7889;i chi&#7871;u giao d&#7883;ch t&#7841;i ng&#226;n h&#224;ng.</small></label>
+<<<<<<< HEAD
 <div id="posQrBox" class="pos-qr-box" style="display:none;margin:10px 0;padding:12px;border:1px solid #d8cfc4;border-radius:8px;background:#fcfaf7;">
   <div style="font-weight:600;margin-bottom:6px;">Mã QR chuyển khoản tại quầy (VietQR)</div>
   <img id="posQrImg" src="" alt="Mã QR thanh toán tại quầy" style="max-width:210px;width:100%;height:auto;display:block;margin:0 auto 8px;border-radius:6px;background:#fff;padding:6px;">
   <div id="posQrInfo" style="font-size:12px;line-height:1.45;color:#4a3c31;"></div>
 </div>
 
+=======
+>>>>>>> origin/main
 <div class="pos-breakdown"><span>Gi&#7843;m voucher d&#7921; ki&#7871;n</span><strong id="previewVoucherDiscount">0 VND</strong></div>
 <div class="pos-total"><span>T&#7893;ng c&#7847;n thanh to&#225;n</span><strong id="previewTotal">0 VND</strong></div>
 <p id="quoteError" class="notice error" style="display:none" role="alert"></p>
@@ -104,7 +107,10 @@ th:text="|#${v.id} - ${v.label} - ${v.price} VND (ton ${v.stock})|">Vong tay</op
     document.getElementById('previewTotal').textContent = money(sum) + ' VND';
     document.getElementById('cartHint').style.display = cart.length ? 'none' : 'block';
     changeText();
+<<<<<<< HEAD
     updatePosQr(totalForChange);
+=======
+>>>>>>> origin/main
     const thisRequest = ++quoteSequence;
     if (quoteTimer) clearTimeout(quoteTimer);
     if (!cart.length) return;
@@ -123,7 +129,10 @@ th:text="|#${v.id} - ${v.label} - ${v.price} VND (ton ${v.stock})|">Vong tay</op
         document.getElementById('previewVoucherDiscount').textContent = '-' + money(result.voucherDiscount) + ' VND';
         document.getElementById('previewTotal').textContent = money(totalForChange) + ' VND';
         changeText();
+<<<<<<< HEAD
     updatePosQr(totalForChange);
+=======
+>>>>>>> origin/main
       } catch (ex) {
         if (thisRequest !== quoteSequence) return;
         error.textContent = ex.message || 'Tam tinh that bai.';
@@ -189,6 +198,7 @@ th:text="|#${v.id} - ${v.label} - ${v.price} VND (ton ${v.stock})|">Vong tay</op
     if (x && x.variantId && x.quantity) addLine(Number(x.variantId),Number(x.quantity));
   });
   showPayment(); recalc();
+<<<<<<< HEAD
 
   const paymentSelect = form.querySelector('[name="paymentMethod"], [name="phuongThuc"], #paymentMethod') || document.querySelector('select[name*="payment"], select[name*="phuong"]');
   const posQrBox = document.getElementById('posQrBox');
@@ -211,6 +221,8 @@ th:text="|#${v.id} - ${v.label} - ${v.price} VND (ton ${v.stock})|">Vong tay</op
     paymentSelect.addEventListener('change', () => updatePosQr(totalForChange));
   }
 
+=======
+>>>>>>> origin/main
 })();
 </script>
 </body></html>

@@ -11,7 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+<<<<<<< HEAD
 
+=======
+  // GD9: only offer sizing methods backed by actual sellable product variants.
+>>>>>>> origin/main
   const sizeForm = document.querySelector('.bracelet-sizing-form');
   if (sizeForm) {
     const radios = Array.from(sizeForm.querySelectorAll('input[name="kieuKichThuoc"]'));
@@ -21,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const custom = sizeForm.querySelector('#custom-size-fields');
     const adjustable = sizeForm.querySelector('#free-range-panel');
     const button = sizeForm.querySelector('#buy-submit');
+<<<<<<< HEAD
     const wristInput = sizeForm.querySelector('#wrist-cm');
     const fitSelect = sizeForm.querySelector('#fit-preference');
     const calcGramEl = sizeForm.querySelector('#calc-cm-gram');
@@ -65,22 +70,36 @@ document.addEventListener('DOMContentLoaded', () => {
       if (mode === 'FREESIZE') return freeReady && sizeOptions.some(o => o.dataset.sizeMode === 'FREESIZE');
       return sizeOptions.some(o => o.dataset.sizeMode === mode);
     };
+=======
+    const freeReady = Boolean(sizeForm.dataset.freeMin && sizeForm.dataset.freeMax);
+    const isAvailable = mode => sizeOptions.some(o => o.dataset.sizeMode === mode)
+      && (mode !== 'FREESIZE' || freeReady);
+>>>>>>> origin/main
 
     radios.forEach(r => { r.disabled = !isAvailable(r.value); });
     const refresh = () => {
       const current = radios.find(r => r.checked && !r.disabled);
       const mode = current ? current.value : '';
       sizeOptions.forEach(option => {
+<<<<<<< HEAD
         const visible = (mode === 'THEO_YEU_CAU') ? true : (option.dataset.sizeMode === mode);
+=======
+        const visible = option.dataset.sizeMode === mode;
+>>>>>>> origin/main
         option.hidden = !visible;
         option.disabled = !visible;
       });
       const chosen = variantSelect.selectedOptions[0];
+<<<<<<< HEAD
       if (!chosen || chosen.disabled || (chosen.value !== '' && mode !== 'THEO_YEU_CAU' && chosen.dataset.sizeMode !== mode))
+=======
+      if (!chosen || chosen.disabled || (chosen.value !== '' && chosen.dataset.sizeMode !== mode))
+>>>>>>> origin/main
         variantSelect.value = '';
       custom.hidden = mode !== 'THEO_YEU_CAU';
       adjustable.hidden = mode !== 'FREESIZE';
       custom.querySelectorAll('input,select,textarea').forEach(el => {
+<<<<<<< HEAD
         const isCustom = mode === 'THEO_YEU_CAU';
         el.disabled = !isCustom;
         if (el.id === 'wrist-cm' || el.id === 'fit-preference') {
@@ -97,12 +116,25 @@ document.addEventListener('DOMContentLoaded', () => {
       updateCmPrice(mode);
     };
 
+=======
+        el.disabled = mode !== 'THEO_YEU_CAU';
+        if (el.id === 'wrist-cm' || el.id === 'fit-preference')
+          el.required = mode === 'THEO_YEU_CAU';
+      });
+      if (button) button.disabled = !mode || sizeOptions.every(o => o.disabled);
+      if (!mode) status.textContent = 'Sản phẩm chưa có phiên bản kích thước sẵn sàng để bán.';
+      else if (mode === 'THEO_YEU_CAU') status.textContent = 'Nhập số đo cổ tay và độ rộng đeo. Shop sẽ xác nhận trước khi làm.';
+      else if (mode === 'FREESIZE') status.textContent = `Phạm vi điều chỉnh: ${sizeForm.dataset.freeMin}–${sizeForm.dataset.freeMax} cm.`;
+      else status.textContent = 'Chọn phiên bản màu sắc và size có sẵn phù hợp.';
+    };
+>>>>>>> origin/main
     if (!radios.some(r => r.checked && !r.disabled)) {
       const first = radios.find(r => !r.disabled);
       if (first) first.checked = true;
     }
     radios.forEach(r => r.addEventListener('change', refresh));
     variantSelect.addEventListener('change', () => {
+<<<<<<< HEAD
       const currentMode = radios.find(r => r.checked && !r.disabled)?.value;
       const chosen = variantSelect.selectedOptions[0];
       if (currentMode !== 'THEO_YEU_CAU' && chosen && chosen.value && chosen.dataset.sizeMode) {
@@ -127,11 +159,23 @@ document.addEventListener('DOMContentLoaded', () => {
         updateCmPrice(current ? current.value : '');
       });
     }
+=======
+      const chosen = variantSelect.selectedOptions[0];
+      if (chosen && chosen.value && chosen.dataset.sizeMode) {
+        const radio = radios.find(r => r.value === chosen.dataset.sizeMode && !r.disabled);
+        if (radio && !radio.checked) { radio.checked = true; refresh(); }
+      }
+    });
+>>>>>>> origin/main
     refresh();
   }
 
   const year = document.getElementById('footer-year');
   if (year) year.textContent = String(new Date().getFullYear());
+<<<<<<< HEAD
+=======
+  // Keep optional delivery fields out of the way when a saved address is selected.
+>>>>>>> origin/main
   const addressOptions = document.querySelectorAll('input[name="idDiaChi"]');
   const newAddress = document.querySelector('.new-address-fields');
   if (addressOptions.length && newAddress) {
@@ -147,6 +191,10 @@ document.addEventListener('DOMContentLoaded', () => {
     addressOptions.forEach(option => option.addEventListener('change', refreshAddress));
     refreshAddress();
   }
+<<<<<<< HEAD
+=======
+  // Double-click guard is UX only; the server uses a unique checkout token.
+>>>>>>> origin/main
   const checkout = document.getElementById('shop-checkout-form');
   if (checkout) checkout.addEventListener('submit', () => {
     const button = document.getElementById('shop-submit-order');
@@ -155,4 +203,8 @@ document.addEventListener('DOMContentLoaded', () => {
       button.textContent = '\u0110ang g\u1eedi \u0111\u01a1n h\u00e0ng...';
     }
   });
+<<<<<<< HEAD
 });
+=======
+});
+>>>>>>> origin/main

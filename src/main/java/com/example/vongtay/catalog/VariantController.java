@@ -27,24 +27,38 @@ public class VariantController {
 
     @GetMapping("/them")
     public String create(@PathVariable long productId, Model model) {
+<<<<<<< HEAD
         VariantForm form = new VariantForm();
         model.addAttribute("form", form);
         fill(model, productId, null, form);
+=======
+        model.addAttribute("form", new VariantForm());
+        fill(model, productId, null);
+>>>>>>> origin/main
         return "admin/variants/form";
     }
 
     @PostMapping("/them")
     public String create(@PathVariable long productId, @ModelAttribute("form") VariantForm form,
                          BindingResult binding, Model model, RedirectAttributes flash) {
+<<<<<<< HEAD
         if (binding.hasErrors()) return bindError(productId, null, form, model);
+=======
+        if (binding.hasErrors()) return bindError(productId, null, model);
+>>>>>>> origin/main
         return save(productId, null, form, model, flash);
     }
 
     @GetMapping("/{id}/sua")
     public String edit(@PathVariable long productId, @PathVariable long id, Model model) {
+<<<<<<< HEAD
         VariantForm form = VariantForm.from(service.getVariant(productId, id));
         model.addAttribute("form", form);
         fill(model, productId, id, form);
+=======
+        model.addAttribute("form", VariantForm.from(service.getVariant(productId, id)));
+        fill(model, productId, id);
+>>>>>>> origin/main
         return "admin/variants/form";
     }
 
@@ -52,7 +66,11 @@ public class VariantController {
     public String edit(@PathVariable long productId, @PathVariable long id,
                        @ModelAttribute("form") VariantForm form, BindingResult binding,
                        Model model, RedirectAttributes flash) {
+<<<<<<< HEAD
         if (binding.hasErrors()) return bindError(productId, id, form, model);
+=======
+        if (binding.hasErrors()) return bindError(productId, id, model);
+>>>>>>> origin/main
         return save(productId, id, form, model, flash);
     }
 
@@ -64,9 +82,15 @@ public class VariantController {
         return "redirect:/admin/san-pham/" + productId + "/bien-the";
     }
 
+<<<<<<< HEAD
     private String bindError(long productId, Long id, VariantForm form, Model model) {
         model.addAttribute("error", "Giá bán, phụ phí, số lượng tồn hoặc thuộc tính không đúng định dạng.");
         fill(model, productId, id, form);
+=======
+    private String bindError(long productId, Long id, Model model) {
+        model.addAttribute("error", "Giá bán, số lượng tồn hoặc thuộc tính không đúng định dạng.");
+        fill(model, productId, id);
+>>>>>>> origin/main
         return "admin/variants/form";
     }
 
@@ -77,21 +101,33 @@ public class VariantController {
             return "redirect:/admin/san-pham/" + productId + "/bien-the";
         } catch (IllegalArgumentException | DataIntegrityViolationException ex) {
             model.addAttribute("error", ProductController.errorMessage(ex));
+<<<<<<< HEAD
             fill(model, productId, id, form);
+=======
+            fill(model, productId, id);
+>>>>>>> origin/main
             return "admin/variants/form";
         }
     }
 
+<<<<<<< HEAD
     private void fill(Model model, long productId, Long id, VariantForm form) {
         Product product = service.getProduct(productId);
         CatalogService.SuggestedPricing pricing = service.calculateSuggestedPricing(product, form);
         model.addAttribute("product", product);
+=======
+    private void fill(Model model, long productId, Long id) {
+        model.addAttribute("product", service.getProduct(productId));
+>>>>>>> origin/main
         model.addAttribute("productId", productId);
         model.addAttribute("variantId", id);
         model.addAttribute("colors", attributes.options(AttributeKind.COLOR));
         model.addAttribute("sizes", attributes.options(AttributeKind.SIZE));
+<<<<<<< HEAD
         model.addAttribute("materialRate", pricing.materialRate());
         model.addAttribute("suggestedBasePrice", pricing.suggestedBasePrice());
         model.addAttribute("suggestedVariantPrice", pricing.suggestedVariantPrice());
+=======
+>>>>>>> origin/main
     }
 }

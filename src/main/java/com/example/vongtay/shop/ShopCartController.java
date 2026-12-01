@@ -1,7 +1,10 @@
 package com.example.vongtay.shop;
 
 import jakarta.servlet.http.HttpServletRequest;
+<<<<<<< HEAD
 import org.springframework.dao.DataAccessException;
+=======
+>>>>>>> origin/main
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -40,6 +43,7 @@ public class ShopCartController {
         try {
             carts.add(c.id(),idBienThe,soLuong,kieuKichThuoc,chuViCoTayCm,doRongDeo,ghiChuKichThuoc);
             flash.addFlashAttribute("success","Đã thêm vòng tay vào giỏ hàng.");
+<<<<<<< HEAD
             return "redirect:/gio-hang";
         } catch (IllegalArgumentException ex) {
             flash.addFlashAttribute("error",ex.getMessage());
@@ -51,6 +55,9 @@ public class ShopCartController {
         if (referer != null && referer.contains("/san-pham/")) {
             return "redirect:" + referer.substring(referer.indexOf("/san-pham/"));
         }
+=======
+        } catch (IllegalArgumentException ex) { flash.addFlashAttribute("error",ex.getMessage()); }
+>>>>>>> origin/main
         return "redirect:/gio-hang";
     }
 
