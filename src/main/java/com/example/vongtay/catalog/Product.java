@@ -25,13 +25,6 @@ public class Product {
     private String tenSanPham;
     @Column(name = "trong_luong_gram", precision = 10, scale = 3)
     private BigDecimal trongLuongGram;
-<<<<<<< HEAD
-    @Column(name = "gram_moi_cm", precision = 10, scale = 4)
-    private BigDecimal gramMoiCm;
-    @Column(name = "chi_phi_che_tac", nullable = false, precision = 18, scale = 2)
-    private BigDecimal chiPhiCheTac = BigDecimal.ZERO.setScale(2);
-=======
->>>>>>> origin/main
     @Column(name = "mo_ta", columnDefinition = "nvarchar(max)")
     private String moTa;
     @Column(name = "ngay_san_xuat")
@@ -48,10 +41,6 @@ public class Product {
     @PrePersist
     void created() {
         if (ngayTao == null) ngayTao = LocalDateTime.now(java.time.Clock.systemUTC());
-<<<<<<< HEAD
-        if (chiPhiCheTac == null) chiPhiCheTac = BigDecimal.ZERO.setScale(2);
-=======
->>>>>>> origin/main
     }
 
     public Long getIdSanPham() { return idSanPham; }
@@ -67,13 +56,6 @@ public class Product {
     public void setTenSanPham(String tenSanPham) { this.tenSanPham = tenSanPham; }
     public BigDecimal getTrongLuongGram() { return trongLuongGram; }
     public void setTrongLuongGram(BigDecimal trongLuongGram) { this.trongLuongGram = trongLuongGram; }
-<<<<<<< HEAD
-    public BigDecimal getGramMoiCm() { return gramMoiCm; }
-    public void setGramMoiCm(BigDecimal gramMoiCm) { this.gramMoiCm = gramMoiCm; }
-    public BigDecimal getChiPhiCheTac() { return chiPhiCheTac; }
-    public void setChiPhiCheTac(BigDecimal chiPhiCheTac) { this.chiPhiCheTac = chiPhiCheTac; }
-=======
->>>>>>> origin/main
     public String getMoTa() { return moTa; }
     public void setMoTa(String moTa) { this.moTa = moTa; }
     public LocalDate getNgaySanXuat() { return ngaySanXuat; }
@@ -85,8 +67,4 @@ public class Product {
     public boolean isTrangThai() { return trangThai; }
     public void setTrangThai(boolean trangThai) { this.trangThai = trangThai; }
     public LocalDateTime getNgayTao() { return ngayTao; }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> origin/main

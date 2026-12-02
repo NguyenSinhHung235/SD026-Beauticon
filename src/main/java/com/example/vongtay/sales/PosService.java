@@ -35,15 +35,15 @@ public class PosService {
         List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT TOP (300) v.id_bien_the AS id, v.gia_ban AS original,
                        v.so_luong_ton AS stock, s.ten_san_pham AS name,
-<<<<<<< HEAD
-                       CASE WHEN m.ten_mau_sac LIKE N'%Bạc%' OR m.ten_mau_sac LIKE N'%bạc%' THEN N'Kem sữa' ELSE m.ten_mau_sac END AS color, k.ten_kich_thuoc AS size
-=======
-                       m.ten_mau_sac AS color, k.ten_kich_thuoc AS size
->>>>>>> origin/main
+                       m.ten_mau_sac AS color, k.ten_kich_thuoc AS size,
+                       img.image AS image
                 FROM dbo.san_pham_bien_the v
                 JOIN dbo.san_pham s ON s.id_san_pham=v.id_san_pham
                 JOIN dbo.bien_the_mau_sac m ON m.id_mau_sac=v.id_mau_sac
                 JOIN dbo.bien_the_kich_thuoc k ON k.id_kich_thuoc=v.id_kich_thuoc
+                OUTER APPLY (SELECT TOP(1) a.duong_dan_anh AS image
+                             FROM dbo.hinh_anh_sp a WHERE a.id_san_pham=s.id_san_pham
+                             ORDER BY a.anh_chinh DESC, a.id_anh ASC) img
                 WHERE v.trang_thai=1 AND s.trang_thai=1 AND v.so_luong_ton > 0
                   AND LOWER(LTRIM(RTRIM(k.ten_kich_thuoc))) NOT IN (N'theo yêu cầu',N'theo yeu cau')
                   AND (LOWER(LTRIM(RTRIM(k.ten_kich_thuoc))) NOT IN (N'freesize',N'free size')
@@ -269,12 +269,12 @@ public class PosService {
             throw new IllegalArgumentException("Khong tim thay hoa don tai quay da thanh toan.");
         }
         order.put("orderText", SaleSupport.toDisplay(order.get("orderAt")));
+        order.put("orderCode", "POS-" + id);
+        order.put("paid", true);
+        order.put("orderCode", "POS-" + id);
+        order.put("paid", true);
         order.put("items", jdbc.queryForList("""
-<<<<<<< HEAD
-                SELECT s.ten_san_pham AS name, CASE WHEN m.ten_mau_sac LIKE N'%Bạc%' OR m.ten_mau_sac LIKE N'%bạc%' THEN N'Kem sữa' ELSE m.ten_mau_sac END AS color,
-=======
                 SELECT s.ten_san_pham AS name, m.ten_mau_sac AS color,
->>>>>>> origin/main
                     COALESCE(c.ten_kich_thuoc_chot,k.ten_kich_thuoc) AS size, c.so_luong AS quantity,
                     c.gia_ban AS price,
                     c.so_luong * c.gia_ban AS lineTotal

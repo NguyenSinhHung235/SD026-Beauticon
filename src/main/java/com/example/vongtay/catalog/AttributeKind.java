@@ -5,19 +5,12 @@ import java.util.List;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
 
-<<<<<<< HEAD
-=======
 /** SQL identifiers ONLY come from these constants; no table/column names from the HTTP request. */
->>>>>>> origin/main
 public enum AttributeKind {
     CATEGORY("loai", "Loại sản phẩm", "loai_san_pham", "id_loai", "ten_loai", List.of()),
     BRAND("thuong-hieu", "Thương hiệu", "thuong_hieu", "id_thuong_hieu", "ten_thuong_hieu", List.of("quoc_gia")),
     SUPPLIER("nha-cung-cap", "Nhà cung cấp", "nha_cung_cap", "id_nha_cung_cap", "ten_nha_cung_cap", List.of("sdt", "email", "dia_chi")),
-<<<<<<< HEAD
-    MATERIAL("chat-lieu", "Chất liệu", "chat_lieu", "id_chat_lieu", "ten_chat_lieu", List.of("don_gia_gram")),
-=======
     MATERIAL("chat-lieu", "Chất liệu", "chat_lieu", "id_chat_lieu", "ten_chat_lieu", List.of()),
->>>>>>> origin/main
     COLOR("mau-sac", "Màu sắc", "bien_the_mau_sac", "id_mau_sac", "ten_mau_sac", List.of("ma_mau")),
     SIZE("kich-thuoc", "Kích thước", "bien_the_kich_thuoc", "id_kich_thuoc", "ten_kich_thuoc", List.of());
 

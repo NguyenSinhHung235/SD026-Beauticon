@@ -21,13 +21,8 @@ BEGIN
   INSERT dbo.loai_san_pham(ten_loai,mo_ta) VALUES(N'Vòng tay charm',N'Phân loại vòng tay nữ – bộ dữ liệu minh họa'); SET @loai=SCOPE_IDENTITY();
   INSERT dbo.thuong_hieu(ten_thuong_hieu,quoc_gia,mo_ta) VALUES(N'BeautIcon Studio',N'Việt Nam',N'Thương hiệu minh họa, không đại diện đơn vị thực'); SET @brand=SCOPE_IDENTITY();
   INSERT dbo.nha_cung_cap(ten_nha_cung_cap,sdt,email,dia_chi) VALUES(N'Xưởng phụ kiện An Nhiên', '0002547092', 'nhacungcap01@example.invalid', N'Hà Nội (địa chỉ minh họa)'); SET @ncc=SCOPE_IDENTITY();
-<<<<<<< HEAD
-  INSERT dbo.chat_lieu(ten_chat_lieu,mo_ta) VALUES(N'Handmade Sợi Đan',N'Chất liệu tham khảo cho dữ liệu thử nghiệm'); SET @chatlieu=SCOPE_IDENTITY();
-  INSERT dbo.bien_the_mau_sac(ten_mau_sac,ma_mau,mo_ta) VALUES(N'Sợi Đan ánh trăng','#C0C0C0',N'Màu minh họa'); SET @mau=SCOPE_IDENTITY();
-=======
   INSERT dbo.chat_lieu(ten_chat_lieu,mo_ta) VALUES(N'Bạc 925',N'Chất liệu tham khảo cho dữ liệu thử nghiệm'); SET @chatlieu=SCOPE_IDENTITY();
   INSERT dbo.bien_the_mau_sac(ten_mau_sac,ma_mau,mo_ta) VALUES(N'Bạc ánh trăng','#C0C0C0',N'Màu minh họa'); SET @mau=SCOPE_IDENTITY();
->>>>>>> origin/main
   INSERT dbo.bien_the_kich_thuoc(ten_kich_thuoc,mo_ta) VALUES(N'Freesize',N'Chu vi cổ tay tham khảo'); SET @sizeid=SCOPE_IDENTITY();
   INSERT dbo.nhan_vien(ho_ten,email,mat_khau_hash,chuc_danh,trang_thai) VALUES(N'Phạm Gia Hân','demo.nv01@example.invalid','DEMO_DISABLED_NO_LOGIN',N'NHAN_VIEN',0); SET @nv=SCOPE_IDENTITY();
   INSERT dbo.khach_hang(ho_ten,email,sdt,ngay_sinh,mat_khau_hash,trang_thai) VALUES(N'Nguyễn Khánh Linh','demo.kh01@example.invalid','0002547092',DATEADD(YEAR,-(22+0),CAST(SYSUTCDATETIME() AS DATE)),NULL,1); SET @kh=SCOPE_IDENTITY();
@@ -48,11 +43,7 @@ BEGIN
  END
  IF @i=1 INSERT @ids(n,loai,brand,ncc,chatlieu,mau,sizeid,nv,kh,dc,sp,bt,voucher,km,gio,ctgio,dh,ctdh,dg,tt,ls,anh) VALUES(@i,@loai,@brand,@ncc,@chatlieu,@mau,@sizeid,@nv,@kh,@dc,@sp,@bt,@voucher,@km,@gio,@ctgio,@dh,@ctdh,@dg,@tt,@ls,@anh);
  IF @i=2 BEGIN
-<<<<<<< HEAD
-  INSERT dbo.loai_san_pham(ten_loai,mo_ta) VALUES(N'Vòng tay sợi đan',N'Phân loại vòng tay nữ – bộ dữ liệu minh họa'); SET @loai=SCOPE_IDENTITY();
-=======
   INSERT dbo.loai_san_pham(ten_loai,mo_ta) VALUES(N'Vòng tay bạc',N'Phân loại vòng tay nữ – bộ dữ liệu minh họa'); SET @loai=SCOPE_IDENTITY();
->>>>>>> origin/main
   INSERT dbo.thuong_hieu(ten_thuong_hieu,quoc_gia,mo_ta) VALUES(N'Luna Jewelry',N'Việt Nam',N'Thương hiệu minh họa, không đại diện đơn vị thực'); SET @brand=SCOPE_IDENTITY();
   INSERT dbo.nha_cung_cap(ten_nha_cung_cap,sdt,email,dia_chi) VALUES(N'Xưởng phụ kiện Lam Ngọc', '0009760300', 'nhacungcap02@example.invalid', N'Đà Nẵng (địa chỉ minh họa)'); SET @ncc=SCOPE_IDENTITY();
   INSERT dbo.chat_lieu(ten_chat_lieu,mo_ta) VALUES(N'Thép không gỉ',N'Chất liệu tham khảo cho dữ liệu thử nghiệm'); SET @chatlieu=SCOPE_IDENTITY();

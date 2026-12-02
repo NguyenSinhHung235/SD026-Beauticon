@@ -19,17 +19,10 @@ BEGIN TRY
     SET @brand = SCOPE_IDENTITY();
     INSERT dbo.nha_cung_cap(ten_nha_cung_cap) VALUES(N'Nhà cung cấp mẫu');
     SET @ncc = SCOPE_IDENTITY();
-<<<<<<< HEAD
-    INSERT dbo.chat_lieu(ten_chat_lieu) VALUES(N'Handmade Sợi Đan');
-    SET @material = SCOPE_IDENTITY();
-
-    INSERT dbo.bien_the_mau_sac(ten_mau_sac, ma_mau) VALUES(N'Sợi Đan', '#c0c0c0');
-=======
     INSERT dbo.chat_lieu(ten_chat_lieu) VALUES(N'Bạc 925');
     SET @material = SCOPE_IDENTITY();
 
     INSERT dbo.bien_the_mau_sac(ten_mau_sac, ma_mau) VALUES(N'Bạc', '#c0c0c0');
->>>>>>> origin/main
     SET @silver = SCOPE_IDENTITY();
     INSERT dbo.bien_the_mau_sac(ten_mau_sac, ma_mau) VALUES(N'Vàng', '#d4af37');
     SET @gold = SCOPE_IDENTITY();
