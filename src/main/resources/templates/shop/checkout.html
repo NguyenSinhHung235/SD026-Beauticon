@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Thanh toán &amp; đặt hàng | BeautIcon</title><link rel="stylesheet" th:href="@{/css/storefront.css}">
+ <link rel="stylesheet" th:href="@{/css/shop-account.css}"><link rel="icon" th:href="@{/favicon.ico}">
+ <script defer th:src="@{/js/storefront.js}"></script>
+ <style>
+  .shipping-methods-group { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .address-cascade-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 10px; }
+  .address-cascade-grid label { display: block; font-size: 13px; margin-bottom: 4px; font-weight: 500; }
+  .address-cascade-grid select { width: 100%; padding: 9px 10px; border: 1px solid #d5cdc2; border-radius: 6px; background: #fff; font-size: 14px; }
+  .voucher-select-wrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .voucher-select-wrap select { min-width: 240px; padding: 9px 12px; border: 1px solid #d5cdc2; border-radius: 6px; background: #fff; font-size: 14px; }
+  @media (max-width: 700px) { .address-cascade-grid { grid-template-columns: 1fr; } }
+ </style></head><body>
+<div th:replace="~{shop/fragments/header :: header}"></div>
+<main class="shop-page"><a class="shop-back" th:href="@{/gio-hang}">&#8592; Quay lại giỏ hàng</a>
+ <p class="page-kicker">THE FINAL DETAILS</p><h1 class="shop-page-title">Hoàn tất <em>đơn hàng.</em></h1>
+ <p class="shop-alert error" th:if="${error}" th:text="${error}">Lỗi</p>
+ <p class="shop-alert success" th:if="${success}" th:text="${success}">OK</p>
+
+ <!-- Chọn mã voucher từ danh sách thay vì tự nhập/tự tìm -->
+ <form method="get" th:action="@{/thanh-toan}" class="voucher-preview customer-card" id="voucher-select-form">
+  <div><label for="voucherSelect">Mã ưu đãi</label>
+   <p class="muted">Chọn mã voucher khả dụng và bấm “Áp dụng” để xem tạm tính.</p></div>
+  <div class="voucher-select-wrap">
+   <select id="voucherSelect" name="voucher">
+    <option value="">-- Không dùng voucher --</option>
+    <th:block th:if="${vouchers != null}">
+     <option th:each="vc : ${vouchers}"
+             th:value="${vc.code}"
+             th:selected="${quote.voucherCode != null and quote.voucherCode == vc.code}"
+             th:text="|${vc.code} - ${vc.description}|">VOUCHER</option>
+    </th:block>
+    <!-- Fallback nếu controller chưa truyền list vouchers -->
+    <th:block th:if="${vouchers == null}">
+     <option value="WELCOME10" th:selected="${quote.voucherCode == 'WELCOME10'}">WELCOME10 - Giảm 10% đơn đầu</option>
+     <option value="FREESHIP30" th:selected="${quote.voucherCode == 'FREESHIP30'}">FREESHIP30 - Hỗ trợ 30.000 đ phí ship</option>
+     <option value="BI50K" th:selected="${quote.voucherCode == 'BI50K'}">BI50K - Giảm 50.000 đ</option>
+    </th:block>
+   </select>
+   <button type="submit">Áp dụng</button>
+  </div>
+ </form>
+
+ <form method="post" th:action="@{/thanh-toan/dat-hang}" class="checkout-columns" id="shop-checkout-form"
+       th:attr="data-subtotal=${quote.subtotal != null ? quote.subtotal : 0}">
+  <input type="hidden" name="maYeuCau" th:value="${checkoutToken}">
+  <input type="hidden" name="maVoucher" id="checkoutVoucherHidden" th:value="${quote.voucherCode}">
+  <input type="hidden" name="phuongThucGiaoHang" id="checkoutShippingMethodHidden" value="TIEN_MAT">
+
+  <div class="checkout-main">
+   <!-- Phương thức giao hàng (đưa từ màn hình kia sang) -->
+   <section class="customer-card"><p class="page-kicker">01B / SHIPPING METHOD</p><h2>Phương thức giao hàng</h2>
+    <div class="shipping-methods-group" id="shippingMethodGroup">
+     <label class="radio-card">
+      <input type="radio" name="loaiGiaoHang" value="TIEU_CHUAN" checked>
+      <span><strong>Giao hàng tiêu chuẩn (2–4 ngày)</strong>
+      <small>Miễn phí cho đơn từ 500.000 đ (30.000 đ cho đơn dưới 500.000 đ; ngoại tỉnh có thể cộng thêm phụ phí).</small></span>
+     </label>
+     <label class="radio-card">
+      <input type="radio" name="loaiGiaoHang" value="HOA_TOC">
+      <span><strong>Giao hàng hỏa tốc nội thành (trong ngày)</strong>
+      <small>Phụ phí cố định 45.000 đ.</small></span>
+     </label>
+     <label class="radio-card">
+      <input type="radio" name="loaiGiaoHang" value="NHAN_TAI_SHOP">
+      <span><strong>Nhận trực tiếp tại cửa hàng BeautIcon</strong>
+      <small>Miễn phí vận chuyển (0 đ); nhân viên giữ hàng sau khi xác nhận đơn.</small></span>
+     </label>
+    </div>
+   </section>
+
+   <!-- Địa chỉ nhận hàng: chọn Tỉnh/Thành phố, Quận/Huyện, Phường/Xã để tính phí ship -->
+   <section class="customer-card"><p class="page-kicker">01 / DELIVERY</p><h2>Địa chỉ nhận hàng</h2>
+    <div th:if="${!#lists.isEmpty(addresses)}" class="address-choice">
+     <label th:each="a,stat : ${addresses}" class="radio-card">
+      <input type="radio" name="idDiaChi" th:value="${a.id}" th:checked="${stat.index == 0}"
+             th:attr="data-addr-text=${a.text}">
+      <span><strong th:text="${a.recipient}">Người nhận</strong>
+      <small th:text="|${a.phone} - ${a.text}|">Địa chỉ</small></span>
+     </label>
+    </div>
+    <label class="radio-card"><input type="radio" name="idDiaChi" value="" th:checked="${#lists.isEmpty(addresses)}">
+     <span><strong>Giao đến địa chỉ mới</strong><small>Địa chỉ mới sẽ được lưu vào tài khoản.</small></span></label>
+
+    <div class="new-address-fields shop-form"><p class="muted">Chỉ điền thông tin này nếu chọn địa chỉ mới.</p>
+     <label for="recipient">Người nhận</label>
+     <input id="recipient" name="tenNguoiNhan" maxlength="150" autocomplete="name">
+
+     <label for="phone">Số điện thoại</label>
+     <input id="phone" type="tel" name="soDienThoai" maxlength="20" autocomplete="tel">
+
+     <div class="address-cascade-grid">
+      <div>
+       <label for="calcProvince">Tỉnh / Thành phố</label>
+       <select id="calcProvince">
+        <option value="">-- Chọn Tỉnh / TP --</option>
+        <option value="HN" data-zone="INNER">Hà Nội</option>
+        <option value="HCM" data-zone="OTHER">TP. Hồ Chí Minh</option>
+        <option value="DN" data-zone="OTHER">Đà Nẵng</option>
+        <option value="HP" data-zone="OTHER">Hải Phòng</option>
+        <option value="OTHER" data-zone="OTHER">Tỉnh / Thành khác</option>
+       </select>
+      </div>
+      <div>
+       <label for="calcDistrict">Quận / Huyện</label>
+       <select id="calcDistrict" disabled>
+        <option value="">-- Chọn Quận / Huyện --</option>
+       </select>
+      </div>
+      <div>
+       <label for="calcWard">Phường / Xã</label>
+       <select id="calcWard" disabled>
+        <option value="">-- Chọn Phường / Xã --</option>
+       </select>
+      </div>
+     </div>
+
+     <label for="streetDetail">Số nhà, tên đường</label>
+     <input id="streetDetail" type="text" maxlength="200" placeholder="VD: Số 12, ngõ 45 Cầu Giấy...">
+
+     <!-- Giữ nguyên name="diaChi" để backend nhận đầy đủ địa chỉ đã ghép -->
+     <label for="address">Địa chỉ đầy đủ</label>
+     <textarea id="address" rows="2" name="diaChi" maxlength="500" autocomplete="street-address"
+               placeholder="Tự động ghép khi chọn Tỉnh/Quận/Phường hoặc nhập trực tiếp"></textarea>
+    </div>
+   </section>
+
+   <section class="customer-card"><p class="page-kicker">02 / PAYMENT</p><h2>Phương thức thanh toán</h2>
+    <label class="radio-card"><input type="radio" name="phuongThuc" value="TIEN_MAT" checked><span><strong>Thanh toán khi nhận hàng (COD)</strong><small>Nhân viên sẽ xác nhận tiền sau khi thu.</small></span></label>
+    <label class="radio-card"><input type="radio" name="phuongThuc" value="CHUYEN_KHOAN"><span><strong>Chuyển khoản (xác nhận thủ công)</strong><small>Chưa kết nối ngân hàng; nhân viên sẽ cung cấp hướng dẫn và đối soát. Đơn chưa được tính là đã thanh toán.</small></span></label>
+   </section>
+
+   <section class="customer-card shop-form"><p class="page-kicker">03 / NOTES</p><h2>Ghi chú (nếu có)</h2>
+    <textarea id="note" name="ghiChu" rows="3" maxlength="1000" placeholder="Lưu ý về đơn hàng, thời gian nhận..."></textarea>
+   </section>
+  </div>
+
+  <aside class="customer-card order-summary"><p class="page-kicker">ORDER REVIEW</p><h2>Kiểm tra đơn hàng</h2>
+   <div class="checkout-item" th:each="item : ${basket.lines}">
+   <span><strong th:text="${item.name}">Vòng tay</strong>
+    <small th:text="|${item.color} / ${item.sizeDescription()} ×${item.quantity}|"></small>
+    <small class="size-note-display" th:if="${item.sizeNote != null and !#strings.isEmpty(item.sizeNote)}"
+           th:text="|Ghi chú số đo: ${item.sizeNote}|"></small></span>
+    <strong th:text="${item.lineTotalText()}">0 &#8363;</strong>
+   </div>
+   <div class="summary-row"><span>Tiền hàng</span><strong id="checkoutSubtotalText" th:text="${quote.subtotalText()}">0 &#8363;</strong></div>
+   <div class="summary-row"><span>Giảm voucher</span><strong id="checkoutDiscountText" th:text="|-${quote.discountText()}|">-0 &#8363;</strong></div>
+   <div class="summary-row"><span>Phí giao hàng</span><strong id="checkoutShippingText" th:text="${quote.shippingText()}">0 &#8363;</strong></div>
+   <p class="fine-print" id="shippingRuleHint">Tiêu chuẩn: miễn phí từ 500.000 đ (30.000 đ dưới 500.000 đ). Hỏa tốc nội thành: 45.000 đ. Nhận tại cửa hàng: 0 đ.</p>
+   <div class="summary-row grand"><span>Tổng thanh toán</span><strong id="checkoutGrandTotalText" th:text="${quote.totalText()}">0 &#8363;</strong></div>
+   <button type="submit" class="store-primary wide" id="shop-submit-order">Xác nhận đặt hàng &#8594;</button>
+   <p class="fine-print">Giá, voucher và tồn kho được kiểm tra lại trên máy chủ. Nhấn “Đặt hàng” không đồng nghĩa đã thanh toán.</p>
+  </aside>
+ </form>
+</main><footer th:replace="~{shop/fragments/footer :: footer}"></footer>
+
+<script>
+ document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('shop-checkout-form');
+  if (!form) return;
+
+  const locations = {
+   HN: {
+    name: 'Hà Nội',
+    districts: {
+     'Cầu Giấy': ['Dịch Vọng', 'Dịch Vọng Hậu', 'Mai Dịch', 'Quan Hoa', 'Yên Hòa'],
+     'Đống Đa': ['Láng Hạ', 'Ô Chợ Dừa', 'Phương Liên', 'Trung Liệt', 'Khâm Thiên'],
+     'Ba Đình': ['Cống Vị', 'Điện Biên', 'Kim Mã', 'Ngọc Hà', 'Trúc Bạch'],
+     'Hai Bà Trưng': ['Bách Khoa', 'Minh Khai', 'Phố Huế', 'Trương Định'],
+     'Nam Từ Liêm': ['Mỹ Đình 1', 'Mỹ Đình 2', 'Cầu Diễn', 'Xuân Phương']
+    }
+   },
+   HCM: {
+    name: 'TP. Hồ Chí Minh',
+    districts: {
+     'Quận 1': ['Bến Nghé', 'Bến Thành', 'Đa Kao', 'Nguyễn Thái Bình'],
+     'Quận 3': ['Phường 6', 'Phường 7', 'Võ Thị Sáu'],
+     'Quận 7': ['Tân Phú', 'Tân Phong', 'Phú Mỹ'],
+     'TP. Thủ Đức': ['Thảo Điền', 'An Phú', 'Hiệp Bình Chánh']
+    }
+   },
+   DN: {
+    name: 'Đà Nẵng',
+    districts: {
+     'Hải Châu': ['Thạch Thang', 'Hải Châu 1', 'Bình Hiên'],
+     'Sơn Trà': ['An Hải Bắc', 'Mân Thái', 'Phước Mỹ']
+    }
+   },
+   HP: {
+    name: 'Hải Phòng',
+    districts: {
+     'Ngô Quyền': ['Cầu Đất', 'Lạch Tray', 'Máy Tơ'],
+     'Lê Chân': ['An Biên', 'Dư Hàng', 'Hồ Nam']
+    }
+   },
+   OTHER: {
+    name: 'Tỉnh / Thành khác',
+    districts: {
+     'Trung tâm tỉnh/thành': ['Phường / Xã trung tâm'],
+     'Khu vực huyện/xã': ['Xã / Thị trấn']
+    }
+   }
+  };
+
+  const provSel = document.getElementById('calcProvince');
+  const distSel = document.getElementById('calcDistrict');
+  const wardSel = document.getElementById('calcWard');
+  const streetInp = document.getElementById('streetDetail');
+  const addrArea = document.getElementById('address');
+
+  const shipTextEl = document.getElementById('checkoutShippingText');
+  const grandTextEl = document.getElementById('checkoutGrandTotalText');
+  const subtotalTextEl = document.getElementById('checkoutSubtotalText');
+  const discountTextEl = document.getElementById('checkoutDiscountText');
+  const shipMethodHidden = document.getElementById('checkoutShippingMethodHidden');
+
+  const parseMoney = (el) => {
+   if (!el) return 0;
+   const digits = (el.textContent || '').replace(/[^\d-]/g, '');
+   return Number(digits || 0);
+  };
+  const fmtVnd = (n) => Math.max(0, Math.round(n)).toLocaleString('vi-VN') + ' \u20ab';
+
+  const baseSubtotal = Number(form.dataset.subtotal || 0) || parseMoney(subtotalTextEl);
+  const discountVal = Math.abs(parseMoney(discountTextEl));
+
+  const getSelectedZone = () => {
+   const addrRadios = Array.from(form.querySelectorAll('input[name="idDiaChi"]'));
+   const checkedAddr = addrRadios.find(r => r.checked);
+   if (checkedAddr && checkedAddr.value !== '') {
+    const txt = (checkedAddr.dataset.addrText || '').toLowerCase();
+    if (txt.includes('hà nội') || txt.includes('ha noi')) return 'INNER';
+    return 'OTHER';
+   }
+   const opt = provSel?.selectedOptions?.[0];
+   return opt?.dataset?.zone || 'OTHER';
+  };
+
+  const syncAddressText = () => {
+   if (!addrArea) return;
+   const pObj = provSel?.value ? locations[provSel.value] : null;
+   const parts = [];
+   if (streetInp?.value?.trim()) parts.push(streetInp.value.trim());
+   if (wardSel?.value) parts.push(wardSel.value);
+   if (distSel?.value) parts.push(distSel.value);
+   if (pObj?.name) parts.push(pObj.name);
+   if (parts.length > 0) {
+    addrArea.value = parts.join(', ');
+   }
+  };
+
+  const recalcShipping = () => {
+   const methodRadio = form.querySelector('input[name="loaiGiaoHang"]:checked');
+   const method = methodRadio ? methodRadio.value : 'TIEU_CHUAN';
+   if (shipMethodHidden) shipMethodHidden.value = method;
+
+   const zone = getSelectedZone();
+   let shipFee = 0;
+
+   if (method === 'NHAN_TAI_SHOP') {
+    shipFee = 0;
+   } else if (method === 'HOA_TOC') {
+    shipFee = zone === 'INNER' ? 45000 : 65000;
+   } else {
+    if (baseSubtotal >= 500000 && zone === 'INNER') {
+     shipFee = 0;
+    } else if (zone === 'INNER') {
+     shipFee = 30000;
+    } else {
+     shipFee = baseSubtotal >= 500000 ? 15000 : 40000;
+    }
+   }
+
+   const total = Math.max(0, baseSubtotal - discountVal + shipFee);
+   if (shipTextEl) shipTextEl.textContent = fmtVnd(shipFee);
+   if (grandTextEl) grandTextEl.textContent = fmtVnd(total);
+  };
+
+  if (provSel && distSel && wardSel) {
+   provSel.addEventListener('change', () => {
+    distSel.innerHTML = '<option value="">-- Chọn Quận / Huyện --</option>';
+    wardSel.innerHTML = '<option value="">-- Chọn Phường / Xã --</option>';
+    wardSel.disabled = true;
+
+    const data = locations[provSel.value];
+    if (!data) {
+     distSel.disabled = true;
+     recalcShipping();
+     return;
+    }
+    Object.keys(data.districts).forEach(d => {
+     const opt = document.createElement('option');
+     opt.value = d;
+     opt.textContent = d;
+     distSel.appendChild(opt);
+    });
+    distSel.disabled = false;
+    syncAddressText();
+    recalcShipping();
+   });
+
+   distSel.addEventListener('change', () => {
+    wardSel.innerHTML = '<option value="">-- Chọn Phường / Xã --</option>';
+    const data = locations[provSel.value];
+    const wards = data?.districts?.[distSel.value] || [];
+    if (!wards.length) {
+     wardSel.disabled = true;
+     syncAddressText();
+     return;
+    }
+    wards.forEach(w => {
+     const opt = document.createElement('option');
+     opt.value = w;
+     opt.textContent = w;
+     wardSel.appendChild(opt);
+    });
+    wardSel.disabled = false;
+    syncAddressText();
+   });
+
+   wardSel.addEventListener('change', syncAddressText);
+  }
+
+  if (streetInp) streetInp.addEventListener('input', syncAddressText);
+
+  form.querySelectorAll('input[name="loaiGiaoHang"]').forEach(r => r.addEventListener('change', recalcShipping));
+  form.querySelectorAll('input[name="idDiaChi"]').forEach(r => r.addEventListener('change', recalcShipping));
+
+  recalcShipping();
+ });
+</script>
+</body></html>
