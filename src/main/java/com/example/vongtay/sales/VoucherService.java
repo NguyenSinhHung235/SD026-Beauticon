@@ -37,6 +37,20 @@ public class VoucherService {
         return rows;
     }
 
+    /** Danh sach voucher con hieu luc de nhan vien chon tai POS. */
+    public List<Map<String, Object>> availableForPos() {
+        return jdbc.queryForList("""
+                SELECT code, loai_giam AS type, gia_tri_giam AS value,
+                       gia_tri_don_toi_thieu AS minimum, giam_toi_da AS cap
+                FROM dbo.ma_giam_gia
+                WHERE trang_thai=1
+                  AND SYSUTCDATETIME() >= ngay_bat_dau
+                  AND SYSUTCDATETIME() < ngay_ket_thuc
+                  AND so_luong_da_dung < so_luong
+                ORDER BY code
+                """, new MapSqlParameterSource());
+    }
+
     public VoucherForm find(long id) {
         try {
             Map<String, Object> r = jdbc.queryForMap("""

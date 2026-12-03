@@ -1428,4 +1428,224 @@ html, body, body *, body *::before, body *::after {
         gap: 10px;
         align-items: center
     }
+    .detail-price-box {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin: 12px 0 8px;
+    }
+
+    .detail-price-box strong {
+        font-size: 28px;
+        line-height: 1.1;
+    }
+
+    .spec-card {
+        border: 1px solid #e4ddd3;
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin: 14px 0 18px;
+        background: #fbf9f6;
+    }
+
+    .spec-card-title {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #75685d;
+        margin-bottom: 10px;
+    }
+
+    .spec-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 16px;
+        margin: 0;
+    }
+
+    .spec-grid dt {
+        font-size: 12px;
+        color: #7d7065;
+    }
+
+    .spec-grid dd {
+        margin: 2px 0 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: #2b241f;
+    }
+
+    .size-mode-tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+    }
+
+    .mode-pill input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .mode-pill span {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 12px;
+        border: 1px solid #d4c9bc;
+        border-radius: 999px;
+        font-size: 13px;
+        cursor: pointer;
+        background: #fff;
+    }
+
+    .mode-pill input:checked + span {
+        background: #2b241f;
+        color: #fff;
+        border-color: #2b241f;
+    }
+
+    .mode-pill input:disabled + span {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    .picker-group {
+        margin-bottom: 14px;
+    }
+
+    .picker-label {
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .swatch-list,
+    .size-chip-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .swatch-btn,
+    .size-chip-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 38px;
+        padding: 6px 12px;
+        border: 1px solid #cfc4b7;
+        border-radius: 8px;
+        background: #fff;
+        color: #2b241f;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    .swatch-btn.active,
+    .size-chip-btn.active {
+        border-color: #2b241f;
+        background: #2b241f;
+        color: #fff;
+    }
+
+    .swatch-btn:disabled,
+    .size-chip-btn:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+    }
+
+    .swatch-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        background: #b88b7a;
+    }
+
+    .variant-stock-hint {
+        font-size: 12px;
+        color: #5b5046;
+        margin-top: 6px;
+    }
+
+    .sr-only-select {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .qty-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 12px 0;
+    }
+
+    .qty-row input {
+        width: 88px;
+    }
+
+    .perks-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px 14px;
+        list-style: none;
+        padding: 12px 0 0;
+        margin: 12px 0 0;
+        border-top: 1px solid #ece5dc;
+        font-size: 12px;
+        color: #5f544a;
+    }
+
+    .btn-back-link {
+        display: inline-block;
+        margin-top: 14px;
+        font-size: 13px;
+    }
+    .spec-card {
+        border: 1px solid #e4ddd3;
+        border-radius: 10px;
+        padding: 14px 16px;
+        margin: 14px 0 18px;
+        background: #fbf9f6;
+    }
+
+    .spec-card-title {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #75685d;
+        margin-bottom: 10px;
+    }
+
+    .spec-grid-2col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 24px;
+    }
+
+    .spec-cell {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .spec-k {
+        font-size: 12px;
+        color: #7d7065;
+    }
+
+    .spec-v {
+        font-size: 14px;
+        font-weight: 600;
+        color: #2b241f;
+    }
+
+    @media (max-width: 600px) {
+        .spec-grid-2col {
+            grid-template-columns: 1fr;
+        }
+    }
 }

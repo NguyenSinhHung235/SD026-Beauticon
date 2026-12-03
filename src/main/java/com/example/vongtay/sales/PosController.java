@@ -4,6 +4,7 @@ import com.example.vongtay.security.CurrentStaff;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
@@ -16,7 +17,13 @@ import java.util.UUID;
 public class PosController {
     private final PosService pos;
     private final CurrentStaff current;
-    public PosController(PosService pos,CurrentStaff current) { this.pos = pos; this.current = current; }
+    private final VoucherService vouchers;
+    @Value("${app.payment.vietqr.bank-bin:}") private String bankBin;
+    @Value("${app.payment.vietqr.account-number:}") private String accountNumber;
+    @Value("${app.payment.vietqr.account-name:}") private String accountName;
+    public PosController(PosService pos,CurrentStaff current,VoucherService vouchers) {
+        this.pos = pos; this.current = current; this.vouchers = vouchers;
+    }
 
     @GetMapping
     public String index(Model model) {
@@ -60,5 +67,9 @@ public class PosController {
     private void fill(Model model) {
         model.addAttribute("variants", pos.variants());
         model.addAttribute("customers", pos.customers());
+        model.addAttribute("vouchers", vouchers.availableForPos());
+        model.addAttribute("qrBankBin", bankBin);
+        model.addAttribute("qrAccountNumber", accountNumber);
+        model.addAttribute("qrAccountName", accountName);
     }
 }

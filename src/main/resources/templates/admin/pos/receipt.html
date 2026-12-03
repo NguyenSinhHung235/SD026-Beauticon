@@ -7,9 +7,23 @@
 <body><div class="app"><aside class="no-print" th:replace="~{admin/fragments/nav :: menu('pos')}"></aside><main>
 <div class="top no-print"><div><p class="eyebrow">POS / Thanh cong</p><h1>H&#243;a &#273;&#417;n b&#225;n t&#7841;i qu&#7847;y</h1></div>
 <div class="actions"><a class="btn secondary" th:href="@{/admin/ban-tai-quay}">+ H&#243;a &#273;&#417;n m&#7899;i</a><button type="button" onclick="window.print()">In h&#243;a &#273;&#417;n</button></div></div>
-<div class="notice no-print" th:if="${success}" th:text="${success}"></div>
+<div class="notice" th:if="${receipt.paid}" style="border:1px solid #198754;background:#eaf7ef;color:#146c43;padding:14px;border-radius:10px;font-weight:700">
+<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#198754;color:#fff;margin-right:8px">✓</span>
+Hóa đơn đã thanh toán thành công.</div>
 <div class="panel print-paper">
-<div class="receipt-head"><h2>BEAUTICON</h2><strong>H&#211;A &#272;&#416;N B&#193;N H&#192;NG</strong><div th:text="|#${receipt.id}|">#1</div><span th:text="${receipt.orderText}">24/10/2026</span></div>
+  <div class="receipt-head">
+    <h2>BEAUTICON</h2>
+    <strong>HÓA ĐƠN BÁN HÀNG</strong>
+
+    <!-- MÃ ĐƠN HÀNG -->
+    <div style="margin-top: 10px; font-size: 16px;">
+      <strong>Mã đơn hàng: </strong>
+      <span th:text="${receipt.orderCode}">POS-1</span>
+    </div>
+
+    <!-- NGÀY TẠO ĐƠN -->
+    <span th:text="${receipt.orderText}">02/12/2026</span>
+  </div>
 <div class="receipt-meta"><div>Kh&#225;ch h&#224;ng: <strong th:text="${receipt.customerName}">Khach vang lai</strong></div>
 <div>Nh&#226;n vi&#234;n: <span th:text="${receipt.staffName}">Nhan vien</span></div>
 <div>Thanh to&#225;n: <span th:text="${receipt.paymentMethod == 'TIEN_MAT'} ? 'Tien mat' : 'Chuyen khoan'">Tien mat</span></div>
